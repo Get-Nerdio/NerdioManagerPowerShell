@@ -12,11 +12,11 @@ Create ARM workspace
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| DeploymentScope | String | Yes | Values: `Geographical`, `Regional` |
 | IdName | String | Yes |  |
 | IdResourceGroup | String | Yes |  |
 | IdSubscriptionId | String | Yes |  |
 | Location | String | Yes |  |
+| DeploymentScope | String | No | Values: `Geographical`, `Regional` |
 | Description | String | No |  |
 | FriendlyName | String | No |  |
 | Tags | Hashtable | No | Key is Azure tag name, value is tag value |
@@ -25,11 +25,11 @@ Create ARM workspace
 
 ```powershell
 New-NmeWorkspace `
-    -DeploymentScope "Geographical" `
     -IdName "<IdName>" `
     -IdResourceGroup "<IdResourceGroup>" `
     -IdSubscriptionId "<IdSubscriptionId>" `
     -Location "eastus2" `
+    -DeploymentScope "Geographical" `
     -Description "some description" `
     -FriendlyName "friendly name" `
     -Tags @{tag-name = "tag-value"}

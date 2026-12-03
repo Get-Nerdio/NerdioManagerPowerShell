@@ -11,6 +11,7 @@ Create an in-memory object for HostPoolScriptedActionsConfig.
 | Enabled | Boolean | Yes |  |
 | ScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | Yes | Pass as array. |
 | ActiveDirectoryId | Int32 | No |  |
+| OnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 
 ## Usage
 

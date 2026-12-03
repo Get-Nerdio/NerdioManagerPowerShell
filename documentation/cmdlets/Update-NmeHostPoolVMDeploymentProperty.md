@@ -39,26 +39,12 @@ Patch host deployment config for ARM host pool
 | IntegrityMonitoring | SwitchParameter | No | Allow integrity monitoring if Trusted launch or Confidential security type is enabled |
 | IsAcceleratedNetworkingEnabled | SwitchParameter | No | Use accelerated networking when possible |
 | IsShadowUsersEnabled | SwitchParameter | No | Allow session shadowing for non-admin users |
-| OnCreateActiveDirectoryId | Int32 | No |  |
-| OnCreateEnabled | SwitchParameter | No |  |
-| OnCreateScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnHostCreateActiveDirectoryId | Int32 | No |  |
-| OnHostCreateEnabled | SwitchParameter | No |  |
-| OnHostCreateScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnRemoveActiveDirectoryId | Int32 | No |  |
-| OnRemoveEnabled | SwitchParameter | No |  |
-| OnRemoveScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnStartActiveDirectoryId | Int32 | No |  |
-| OnStartEnabled | SwitchParameter | No |  |
-| OnStartScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnStopActiveDirectoryId | Int32 | No |  |
-| OnStopEnabled | SwitchParameter | No |  |
-| OnStopScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
 | PatchOrchestration | String | No | Values: `Default`, `Manual`, `AutomaticByOS`, `AutomaticByPlatform` |
 | PreferredDiskControllerType | String | No | Values: `SCSI`, `NVMe` |
 | ProximityPlacementGroupIds | String[] | No | Ids of Proximity Placement Groups where newly created VM can be placed |
 | RdpShortpath | String | No | Values: `DoNothing`, `ForceEnable`, `ForceDisable` |
 | RunAppPolicies | SwitchParameter | No | Scripted actions configuration |
+| ScriptedActions | [IHostPoolScriptedActions](../models/New-NmeHostPoolScriptedActionsModel.md) | No |  |
 | SecureBootEnabled | SwitchParameter | No | Allow secure boot if Trusted launch or Confidential security type is enabled |
 | SecurityType | String | No | Values: `None`, `TrustedLaunch`, `Confidential` |
 | ShadowUserAssignments | [IHostPoolAssignment[]](../models/New-NmeHostPoolAssignmentModel.md) | No | Allow session shadowing for following non-admin users and groups |
@@ -76,6 +62,22 @@ Patch host deployment config for ARM host pool
 ## Examples
 
 ```powershell
+$onCreateScriptedActions = New-NmeScriptedActionOptionModel `
+    -GroupParams @{} `
+    -Id 0 `
+    -Params @{} `
+    -Type "Action"
+$scriptedActions = New-NmeHostPoolScriptedActionsModel `
+    -OnCreateEnabled $true `
+    -OnCreateScriptedActions $onCreateScriptedActions `
+    -OnHostCreateEnabled $true `
+    -OnHostCreateScriptedActions $onHostCreateScriptedActions `
+    -OnRemoveEnabled $true `
+    -OnRemoveScriptedActions $onRemoveScriptedActions `
+    -OnStartEnabled $true `
+    -OnStartScriptedActions $onStartScriptedActions `
+    -OnStopEnabled $true `
+    -OnStopScriptedActions $onStopScriptedActions
 $shadowUserAssignments = New-NmeHostPoolAssignmentModel `
     -ObjectId "<ObjectId>" `
     -ObjectType "User"
@@ -96,6 +98,7 @@ Update-NmeHostPoolVMDeploymentProperty `
     -IntegrityMonitoring `
     -IsAcceleratedNetworkingEnabled `
     -IsShadowUsersEnabled `
+    -ScriptedActions $scriptedActions `
     -SecureBootEnabled `
     -SecurityType "TrustedLaunch" `
     -ShadowUserAssignments @($shadowUserAssignments) `

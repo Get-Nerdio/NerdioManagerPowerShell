@@ -19,10 +19,15 @@ Create an in-memory object for HostPoolScriptedActionProfileConfigurationsCreate
 | OnVMCreateEnabled | Boolean | Yes |  |
 | OnVMCreateScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | Yes | Pass as array. |
 | OnHostCreateActiveDirectoryId | Int32 | No |  |
+| OnHostCreateOnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 | OnRemoveActiveDirectoryId | Int32 | No |  |
+| OnRemoveOnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 | OnStartActiveDirectoryId | Int32 | No |  |
+| OnStartOnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 | OnStopActiveDirectoryId | Int32 | No |  |
+| OnStopOnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 | OnVMCreateActiveDirectoryId | Int32 | No |  |
+| OnVMCreateOnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 
 ## Usage
 

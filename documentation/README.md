@@ -467,6 +467,7 @@
 | GET | `/api/v1/workspace` | [Get-NmeWorkspace](cmdlets/Get-NmeWorkspace.md) |
 | POST | `/api/v1/workspace` | [New-NmeWorkspace](cmdlets/New-NmeWorkspace.md) |
 | DELETE | `/api/v1/workspace/{subscriptionId}/{resourceGroup}/{workspaceName}` | [Remove-NmeWorkspace](cmdlets/Remove-NmeWorkspace.md) |
+| GET | `/api/v1/workspace/{subscriptionId}/{resourceGroup}/{workspaceName}` | [Get-NmeWorkspace](cmdlets/Get-NmeWorkspace.md) |
 
 
 ### Utility Cmdlets

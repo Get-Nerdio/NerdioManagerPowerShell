@@ -15,29 +15,32 @@ Patch scripted actions assignment for ARM host pool
 | HostPoolName | String | Yes |  |
 | ResourceGroup | String | Yes |  |
 | SubscriptionId | String | Yes |  |
-| OnCreateActiveDirectoryId | Int32 | No |  |
-| OnCreateEnabled | SwitchParameter | No |  |
-| OnCreateScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnHostCreateActiveDirectoryId | Int32 | No |  |
-| OnHostCreateEnabled | SwitchParameter | No |  |
-| OnHostCreateScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnRemoveActiveDirectoryId | Int32 | No |  |
-| OnRemoveEnabled | SwitchParameter | No |  |
-| OnRemoveScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnStartActiveDirectoryId | Int32 | No |  |
-| OnStartEnabled | SwitchParameter | No |  |
-| OnStartScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
-| OnStopActiveDirectoryId | Int32 | No |  |
-| OnStopEnabled | SwitchParameter | No |  |
-| OnStopScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | No |  |
+| Custom | [IHostPoolScriptedActions](../models/New-NmeHostPoolScriptedActionsModel.md) | No |  |
 | ProfileId | Int32 | No | Shared scripted actions profile ID. |
 
 ## Examples
 
 ```powershell
+$onCreateScriptedActions = New-NmeScriptedActionOptionModel `
+    -GroupParams @{} `
+    -Id 0 `
+    -Params @{} `
+    -Type "Action"
+$custom = New-NmeHostPoolScriptedActionsModel `
+    -OnCreateEnabled $true `
+    -OnCreateScriptedActions $onCreateScriptedActions `
+    -OnHostCreateEnabled $true `
+    -OnHostCreateScriptedActions $onHostCreateScriptedActions `
+    -OnRemoveEnabled $true `
+    -OnRemoveScriptedActions $onRemoveScriptedActions `
+    -OnStartEnabled $true `
+    -OnStartScriptedActions $onStartScriptedActions `
+    -OnStopEnabled $true `
+    -OnStopScriptedActions $onStopScriptedActions
 Update-NmeHostPoolScriptedAction `
     -HostPoolName "<HostPoolName>" `
     -ResourceGroup "<ResourceGroup>" `
-    -SubscriptionId "<SubscriptionId>"
+    -SubscriptionId "<SubscriptionId>" `
+    -Custom $custom
 ```
 

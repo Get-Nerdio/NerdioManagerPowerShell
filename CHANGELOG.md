@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.4.1-preview
+
+### Changes to existing cmdlets
+- `Get-NmeWorkspace` - Added support for retrieving an ARM workspace by subscription, resource group, and workspace name
+- `New-NmeHostPoolScriptedActionProfile` and `Update-NmeHostPoolScriptedActionProfile` - Scripted action settings are now provided through a `Configurations` model
+- `Update-NmeHostPoolScriptedAction` and `Update-NmeHostPoolVMDeploymentProperty` - Scripted action settings are now provided through a `Custom` or `ScriptedActions` model
+- Host pool scripted action models - Added `OnFailure` settings to control failure handling
+- `New-NmeNotificationAction` and `New-NmeNotificationActionCreateModel` - `ConditionHealthAlertConditionIds` is no longer mandatory
+- `New-NmeNotificationActionConditionsModel` - `HealthAlertConditionIds` is no longer mandatory
+- `New-NmePersonalAutoShrinkConfigurationModel` - `SessionType` is no longer mandatory
+- `New-NmeWorkspace` and `New-NmeWorkspaceCreateModel` - `DeploymentScope` is no longer mandatory
+
+> [!NOTE]
+> Compatible with NME 8.3.1 REST API
+
 ## 1.4.0-preview
 
 ### New cmdlets

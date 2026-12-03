@@ -10,7 +10,6 @@ Create an in-memory object for PersonalAutoShrinkConfiguration.
 |-----------|------|----------|-------------|
 | DeletionDelay | Int32 | Yes |  |
 | HostIdleDaysThreshold | Int32 | Yes |  |
-| SessionType | String | Yes | Values: `All`, `Active` |
 | AdminNotificationEmails | Object | No |  |
 | AdminNotificationSubjectTemplate | String | No |  |
 | AdminNotificationTemplate | String | No |  |
@@ -22,13 +21,13 @@ Create an in-memory object for PersonalAutoShrinkConfiguration.
 | NotificationSubjectTemplate | String | No |  |
 | NotificationTemplate | String | No |  |
 | ScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
+| SessionType | String | No | Values: `All`, `Active` |
 
 ## Usage
 
 ```powershell
 $model = New-NmePersonalAutoShrinkConfigurationModel `
     -DeletionDelay 0 `
-    -HostIdleDaysThreshold 0 `
-    -SessionType "All"
+    -HostIdleDaysThreshold 0
 ```
 

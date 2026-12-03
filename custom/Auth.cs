@@ -42,7 +42,7 @@ namespace NmePowershell
 
     public partial class Module
     {
-        private const string UserAgent = "Nerdio-PowerShell/1.4.0-preview";
+        private const string UserAgent = "Nerdio-PowerShell/1.4.1-preview";
 
         partial void CustomInit()
         {

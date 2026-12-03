@@ -10,6 +10,7 @@ Create an in-memory object for HostPoolScriptedActionProfileConfigurationUpdate.
 |-----------|------|----------|-------------|
 | ActiveDirectoryId | Int32 | No |  |
 | Enabled | Boolean | No |  |
+| OnFailure | String | No | Values: `None`, `DrainMode`, `DrainModeAndRestrictAutoscale` |
 | ScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
 
 ## Usage
@@ -23,6 +24,7 @@ $scriptedActions = New-NmeScriptedActionOptionModel `
 $model = New-NmeHostPoolScriptedActionProfileConfigurationUpdateModel `
     -ActiveDirectoryId 0 `
     -Enabled $true `
+    -OnFailure "None" `
     -ScriptedActions $scriptedActions
 ```
 

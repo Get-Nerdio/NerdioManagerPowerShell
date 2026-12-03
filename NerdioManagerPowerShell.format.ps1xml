@@ -1707,6 +1707,9 @@
       <TableControl>
         <TableHeaders>
           <TableColumnHeader>
+            <Label>DeploymentScope</Label>
+          </TableColumnHeader>
+          <TableColumnHeader>
             <Label>Description</Label>
           </TableColumnHeader>
           <TableColumnHeader>
@@ -1720,6 +1723,9 @@
           <TableRowEntry>
             <TableColumnItems>
               <TableColumnItem>
+                <PropertyName>DeploymentScope</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
                 <PropertyName>Description</PropertyName>
               </TableColumnItem>
               <TableColumnItem>
@@ -1727,6 +1733,28 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Location</PropertyName>
+              </TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+    <View>
+      <Name>NmePowershell.Models.ArmWorkspaceTags</Name>
+      <ViewSelectedBy>
+        <TypeName>NmePowershell.Models.ArmWorkspaceTags#Multiple</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader>
+            <Label>Item</Label>
+          </TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem>
+                <PropertyName>Item</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -5711,6 +5739,9 @@
           <TableColumnHeader>
             <Label>Id</Label>
           </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>OnFailure</Label>
+          </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
           <TableRowEntry>
@@ -5723,6 +5754,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Id</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>OnFailure</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -5742,6 +5776,9 @@
           <TableColumnHeader>
             <Label>Enabled</Label>
           </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>OnFailure</Label>
+          </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
           <TableRowEntry>
@@ -5751,6 +5788,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Enabled</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>OnFailure</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -5770,6 +5810,9 @@
           <TableColumnHeader>
             <Label>Enabled</Label>
           </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>OnFailure</Label>
+          </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
           <TableRowEntry>
@@ -5779,6 +5822,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Enabled</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>OnFailure</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>
@@ -5876,6 +5922,9 @@
           <TableColumnHeader>
             <Label>Enabled</Label>
           </TableColumnHeader>
+          <TableColumnHeader>
+            <Label>OnFailure</Label>
+          </TableColumnHeader>
         </TableHeaders>
         <TableRowEntries>
           <TableRowEntry>
@@ -5885,6 +5934,9 @@
               </TableColumnItem>
               <TableColumnItem>
                 <PropertyName>Enabled</PropertyName>
+              </TableColumnItem>
+              <TableColumnItem>
+                <PropertyName>OnFailure</PropertyName>
               </TableColumnItem>
             </TableColumnItems>
           </TableRowEntry>

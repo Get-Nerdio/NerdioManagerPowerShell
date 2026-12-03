@@ -8,14 +8,13 @@ Create an in-memory object for NotificationActionConditions.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| HealthAlertConditionIds | Object | Yes |  |
 | NerdioConditionIds | Object | Yes |  |
+| HealthAlertConditionIds | Object | No |  |
 
 ## Usage
 
 ```powershell
 $model = New-NmeNotificationActionConditionsModel `
-    -HealthAlertConditionIds "<HealthAlertConditionIds>" `
     -NerdioConditionIds "<NerdioConditionIds>"
 ```
 

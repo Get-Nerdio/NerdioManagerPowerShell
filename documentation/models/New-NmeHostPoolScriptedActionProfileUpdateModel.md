@@ -8,23 +8,9 @@ Create an in-memory object for HostPoolScriptedActionProfileUpdate.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
+| Configurations | [IHostPoolScriptedActionProfileConfigurationsUpdate](New-NmeHostPoolScriptedActionProfileConfigurationsUpdateModel.md) | No |  |
 | Description | String | No |  |
 | Name | String | No |  |
-| OnHostCreateActiveDirectoryId | Int32 | No |  |
-| OnHostCreateEnabled | Boolean | No |  |
-| OnHostCreateScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnRemoveActiveDirectoryId | Int32 | No |  |
-| OnRemoveEnabled | Boolean | No |  |
-| OnRemoveScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnStartActiveDirectoryId | Int32 | No |  |
-| OnStartEnabled | Boolean | No |  |
-| OnStartScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnStopActiveDirectoryId | Int32 | No |  |
-| OnStopEnabled | Boolean | No |  |
-| OnStopScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnVMCreateActiveDirectoryId | Int32 | No |  |
-| OnVMCreateEnabled | Boolean | No |  |
-| OnVMCreateScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
 
 ## Usage
 
@@ -34,23 +20,30 @@ $onHostCreateScriptedActions = New-NmeScriptedActionOptionModel `
     -Id 0 `
     -Params @{} `
     -Type "Action"
-$model = New-NmeHostPoolScriptedActionProfileUpdateModel `
-    -Description "<Description>" `
-    -Name "<Name>" `
+$configurations = New-NmeHostPoolScriptedActionProfileConfigurationsUpdateModel `
     -OnHostCreateActiveDirectoryId 0 `
     -OnHostCreateEnabled $true `
+    -OnHostCreateOnFailure "None" `
     -OnHostCreateScriptedActions $onHostCreateScriptedActions `
     -OnRemoveActiveDirectoryId 0 `
     -OnRemoveEnabled $true `
+    -OnRemoveOnFailure "None" `
     -OnRemoveScriptedActions $onRemoveScriptedActions `
     -OnStartActiveDirectoryId 0 `
     -OnStartEnabled $true `
+    -OnStartOnFailure "None" `
     -OnStartScriptedActions $onStartScriptedActions `
     -OnStopActiveDirectoryId 0 `
     -OnStopEnabled $true `
+    -OnStopOnFailure "None" `
     -OnStopScriptedActions $onStopScriptedActions `
     -OnVMCreateActiveDirectoryId 0 `
     -OnVMCreateEnabled $true `
+    -OnVMCreateOnFailure "None" `
     -OnVMCreateScriptedActions $onVMCreateScriptedActions
+$model = New-NmeHostPoolScriptedActionProfileUpdateModel `
+    -Configurations $configurations `
+    -Description "<Description>" `
+    -Name "<Name>"
 ```
 

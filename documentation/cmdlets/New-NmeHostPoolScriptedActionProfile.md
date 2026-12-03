@@ -12,23 +12,9 @@ Create hostpool shared scripted action profile
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
+| Configurations | [IHostPoolScriptedActionProfileConfigurationsCreate](../models/New-NmeHostPoolScriptedActionProfileConfigurationsCreateModel.md) | Yes |  |
 | Name | String | Yes |  |
-| OnHostCreateEnabled | SwitchParameter | Yes |  |
-| OnHostCreateScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | Yes |  |
-| OnRemoveEnabled | SwitchParameter | Yes |  |
-| OnRemoveScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | Yes |  |
-| OnStartEnabled | SwitchParameter | Yes |  |
-| OnStartScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | Yes |  |
-| OnStopEnabled | SwitchParameter | Yes |  |
-| OnStopScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | Yes |  |
-| OnVMCreateEnabled | SwitchParameter | Yes |  |
-| OnVMCreateScriptedActions | [IScriptedActionOption[]](../models/New-NmeScriptedActionOptionModel.md) | Yes |  |
 | Description | String | No |  |
-| OnHostCreateActiveDirectoryId | Int32 | No |  |
-| OnRemoveActiveDirectoryId | Int32 | No |  |
-| OnStartActiveDirectoryId | Int32 | No |  |
-| OnStopActiveDirectoryId | Int32 | No |  |
-| OnVMCreateActiveDirectoryId | Int32 | No |  |
 
 ## Examples
 
@@ -38,37 +24,19 @@ $onHostCreateScriptedActions = New-NmeScriptedActionOptionModel `
     -Id 0 `
     -Params @{} `
     -Type "Action"
-$onRemoveScriptedActions = New-NmeScriptedActionOptionModel `
-    -GroupParams @{} `
-    -Id 0 `
-    -Params @{} `
-    -Type "Action"
-$onStartScriptedActions = New-NmeScriptedActionOptionModel `
-    -GroupParams @{} `
-    -Id 0 `
-    -Params @{} `
-    -Type "Action"
-$onStopScriptedActions = New-NmeScriptedActionOptionModel `
-    -GroupParams @{} `
-    -Id 0 `
-    -Params @{} `
-    -Type "Action"
-$onVMCreateScriptedActions = New-NmeScriptedActionOptionModel `
-    -GroupParams @{} `
-    -Id 0 `
-    -Params @{} `
-    -Type "Action"
+$configurations = New-NmeHostPoolScriptedActionProfileConfigurationsCreateModel `
+    -OnHostCreateEnabled $true `
+    -OnHostCreateScriptedActions $onHostCreateScriptedActions `
+    -OnRemoveEnabled $true `
+    -OnRemoveScriptedActions $onRemoveScriptedActions `
+    -OnStartEnabled $true `
+    -OnStartScriptedActions $onStartScriptedActions `
+    -OnStopEnabled $true `
+    -OnStopScriptedActions $onStopScriptedActions `
+    -OnVMCreateEnabled $true `
+    -OnVMCreateScriptedActions $onVMCreateScriptedActions
 New-NmeHostPoolScriptedActionProfile `
-    -Name "<Name>" `
-    -OnHostCreateEnabled `
-    -OnHostCreateScriptedActions @($onHostCreateScriptedActions) `
-    -OnRemoveEnabled `
-    -OnRemoveScriptedActions @($onRemoveScriptedActions) `
-    -OnStartEnabled `
-    -OnStartScriptedActions @($onStartScriptedActions) `
-    -OnStopEnabled `
-    -OnStopScriptedActions @($onStopScriptedActions) `
-    -OnVMCreateEnabled `
-    -OnVMCreateScriptedActions @($onVMCreateScriptedActions)
+    -Configurations $configurations `
+    -Name "<Name>"
 ```
 

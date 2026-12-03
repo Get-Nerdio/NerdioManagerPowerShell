@@ -32,26 +32,12 @@ Create an in-memory object for HostPoolVmDeploymentUpdate.
 | IntegrityMonitoring | Boolean | No |  |
 | IsAcceleratedNetworkingEnabled | Boolean | No |  |
 | IsShadowUsersEnabled | Boolean | No |  |
-| OnCreateActiveDirectoryId | Int32 | No |  |
-| OnCreateEnabled | Boolean | No |  |
-| OnCreateScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnHostCreateActiveDirectoryId | Int32 | No |  |
-| OnHostCreateEnabled | Boolean | No |  |
-| OnHostCreateScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnRemoveActiveDirectoryId | Int32 | No |  |
-| OnRemoveEnabled | Boolean | No |  |
-| OnRemoveScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnStartActiveDirectoryId | Int32 | No |  |
-| OnStartEnabled | Boolean | No |  |
-| OnStartScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
-| OnStopActiveDirectoryId | Int32 | No |  |
-| OnStopEnabled | Boolean | No |  |
-| OnStopScriptedActions | [IScriptedActionOption[]](New-NmeScriptedActionOptionModel.md) | No | Pass as array. |
 | PatchOrchestration | String | No | Values: `Default`, `Manual`, `AutomaticByOS`, `AutomaticByPlatform` |
 | PreferredDiskControllerType | String | No | Values: `SCSI`, `NVMe` |
 | ProximityPlacementGroupIds | Object | No |  |
 | RdpShortpath | String | No | Values: `DoNothing`, `ForceEnable`, `ForceDisable` |
 | RunAppPolicies | Boolean | No |  |
+| ScriptedActions | [IHostPoolScriptedActions](New-NmeHostPoolScriptedActionsModel.md) | No |  |
 | SecureBootEnabled | Boolean | No |  |
 | SecurityType | String | No | Values: `None`, `TrustedLaunch`, `Confidential` |
 | ShadowUserAssignments | [IHostPoolAssignment[]](New-NmeHostPoolAssignmentModel.md) | No | Pass as array. |
@@ -74,6 +60,17 @@ $onCreateScriptedActions = New-NmeScriptedActionOptionModel `
     -Id 0 `
     -Params @{} `
     -Type "Action"
+$scriptedActions = New-NmeHostPoolScriptedActionsModel `
+    -OnCreateEnabled $true `
+    -OnCreateScriptedActions $onCreateScriptedActions `
+    -OnHostCreateEnabled $true `
+    -OnHostCreateScriptedActions $onHostCreateScriptedActions `
+    -OnRemoveEnabled $true `
+    -OnRemoveScriptedActions $onRemoveScriptedActions `
+    -OnStartEnabled $true `
+    -OnStartScriptedActions $onStartScriptedActions `
+    -OnStopEnabled $true `
+    -OnStopScriptedActions $onStopScriptedActions
 $shadowUserAssignments = New-NmeHostPoolAssignmentModel `
     -ObjectId "<ObjectId>" `
     -ObjectType "User"
@@ -102,26 +99,12 @@ $model = New-NmeHostPoolVmDeploymentUpdateModel `
     -IntegrityMonitoring $true `
     -IsAcceleratedNetworkingEnabled $true `
     -IsShadowUsersEnabled $true `
-    -OnCreateActiveDirectoryId 0 `
-    -OnCreateEnabled $true `
-    -OnCreateScriptedActions $onCreateScriptedActions `
-    -OnHostCreateActiveDirectoryId 0 `
-    -OnHostCreateEnabled $true `
-    -OnHostCreateScriptedActions $onHostCreateScriptedActions `
-    -OnRemoveActiveDirectoryId 0 `
-    -OnRemoveEnabled $true `
-    -OnRemoveScriptedActions $onRemoveScriptedActions `
-    -OnStartActiveDirectoryId 0 `
-    -OnStartEnabled $true `
-    -OnStartScriptedActions $onStartScriptedActions `
-    -OnStopActiveDirectoryId 0 `
-    -OnStopEnabled $true `
-    -OnStopScriptedActions $onStopScriptedActions `
     -PatchOrchestration "Default" `
     -PreferredDiskControllerType "SCSI" `
     -ProximityPlacementGroupIds "<ProximityPlacementGroupIds>" `
     -RdpShortpath "DoNothing" `
     -RunAppPolicies $true `
+    -ScriptedActions $scriptedActions `
     -SecureBootEnabled $true `
     -SecurityType "None" `
     -ShadowUserAssignments $shadowUserAssignments `

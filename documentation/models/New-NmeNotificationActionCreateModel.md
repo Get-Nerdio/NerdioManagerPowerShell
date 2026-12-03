@@ -8,7 +8,6 @@ Create an in-memory object for NotificationActionCreate.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| ConditionHealthAlertConditionIds | Object | Yes |  |
 | ConditionNerdioConditionIds | Object | Yes |  |
 | EmailBuiltInRecipients | Object | Yes | Values: `None`, `EntraIdManager` |
 | EmailEnable | Boolean | Yes |  |
@@ -16,6 +15,7 @@ Create an in-memory object for NotificationActionCreate.
 | IncludeTaskDetails | Boolean | Yes |  |
 | IsActive | Boolean | Yes |  |
 | WebhookEnable | Boolean | Yes |  |
+| ConditionHealthAlertConditionIds | Object | No |  |
 | EmailMailboxId | Int32 | No |  |
 | WebhookId | Int32 | No |  |
 
@@ -23,7 +23,6 @@ Create an in-memory object for NotificationActionCreate.
 
 ```powershell
 $model = New-NmeNotificationActionCreateModel `
-    -ConditionHealthAlertConditionIds "<ConditionHealthAlertConditionIds>" `
     -ConditionNerdioConditionIds "<ConditionNerdioConditionIds>" `
     -EmailBuiltInRecipients "None" `
     -EmailEnable $true `

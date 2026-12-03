@@ -12,7 +12,6 @@ Create notification action.
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| ConditionHealthAlertConditionIds | Int32[] | Yes |  |
 | ConditionNerdioConditionIds | Int32[] | Yes |  |
 | EmailBuiltInRecipients | String[] | Yes | Values: `None`, `EntraIdManager` |
 | EmailEnable | SwitchParameter | Yes |  |
@@ -20,6 +19,7 @@ Create notification action.
 | IncludeTaskDetails | SwitchParameter | Yes |  |
 | IsActive | SwitchParameter | Yes |  |
 | WebhookEnable | SwitchParameter | Yes |  |
+| ConditionHealthAlertConditionIds | Int32[] | No |  |
 | EmailMailboxId | Int32 | No |  |
 | WebhookId | Int32 | No |  |
 
@@ -27,7 +27,6 @@ Create notification action.
 
 ```powershell
 New-NmeNotificationAction `
-    -ConditionHealthAlertConditionIds 0 `
     -ConditionNerdioConditionIds 0 `
     -EmailBuiltInRecipients "None" `
     -EmailEnable `
